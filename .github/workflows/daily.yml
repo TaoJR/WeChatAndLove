@@ -1,0 +1,23 @@
+name: Daily WeChat Message
+
+on:
+  schedule:
+    - cron: '0 0 * * *'  # UTC 00:00 = Beijing 08:00
+  workflow_dispatch:  # allow manual trigger for testing
+
+jobs:
+  send-message:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python main.py
+        env:
+          APP_ID: ${{ secrets.APP_ID }}
+          APP_SECRET: ${{ secrets.APP_SECRET }}
+          OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+          USER_IDS: ${{ secrets.USER_IDS }}
+          TEMPLATE_ID: ${{ secrets.TEMPLATE_ID }}
